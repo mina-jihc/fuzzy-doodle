@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Job Listings</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .top {
+        background-color: hsl(180, 29%, 50%);
+        height: 150px;
+        background-image: url(images/bg-header-desktop.svg);
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .center {
+        background-color: aliceblue;
+        display: flex;
+        flex-direction: column;
+        padding-top: 40px;
+        align-items: center;
+        gap: 24px;
+      }
+      .card {
+        background-color: white;
+        display: flex;
+        align-items: center;
+        width: 95%;
+        padding: 10px 60px;
+        gap: 10px;
+        border-left: 5px solid hsl(180, 29%, 50%);
+        border-radius: 6px;
+        padding-left: 20px;
+        box-shadow:
+          rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+          rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+        justify-content: space-between;
+      }
+      .soz {
+        display: flex;
+        flex-direction: column;
+      }
+      .days {
+        display: flex;
+        gap: 20px;
+      }
+      .card-top {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .advan {
+        display: flex;
+        gap: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top"></div>
+      <div class="center"></div>
+    </div>
+
+    <script>
+      const container = document.querySelector(".center");
+      const URL = "./data.json";
+
+      async function addNewCards() {
+        container.innerHTML = "";
+
+        const promise = await fetch(URL);
+        const data = await promise.json();
+
+        for (let i = 0; i < data.length; i++) {
+          const card = document.createElement("div");
+
+          card.innerHTML = `<div class="card ${data[i].id}">
+        <img src="${data[i].logo}" class="ava" width="70px">
+        <div class="soz">
+        <div class="card-top">
+          <p style="color: hsl(180, 29%, 50%); font-weight: 900;">${data[i].company}</p>
+          <p class = "neww" style="background-color: hsl(180, 29%, 50%); color: white; font-weight: 600; padding: 6px; border-radius: 18px;">${data[i].new}</p>
+          <p class = "featured" style="background-color: black; color: white; font-weight: 600; padding: 6px; border-radius: 18px;">${data[i].featured}</p>
+          </div>
+          <strong>${data[i].position}</strong>
+          <div class="days">
+            <p style="color: hsl(180, 8%, 52%); font-weight: 600;">${data[i].postedAt}  -</p>
+            <p style="color: hsl(180, 8%, 52%); font-weight: 600;">${data[i].contract}  -</p>
+            <p style="color: hsl(180, 8%, 52%); font-weight: 600;">${data[i].location}</p>
+          </div>
+        </div>
+        <div class="advan">
+          <p style="background-color: hsl(180, 29%, 50%, 0.1); padding: 4px; border-radius: 4px; color: hsl(180, 29%, 50%); font-weight: 600;">${data[i].role}</p>
+          <p style="background-color: hsl(180, 29%, 50%, 0.1); padding: 4px; border-radius: 4px; color: hsl(180, 29%, 50%); font-weight: 600;">${data[i].level}</p>
+          <p style="background-color: hsl(180, 29%, 50%, 0.1); padding: 4px; border-radius: 4px; color: hsl(180, 29%, 50%); font-weight: 600;">${data[i].languages}</p>
+        </div>
+      </div>`;
+
+          container.appendChild(card);
+          const newnew = card.querySelector(".neww");
+          const featured = card.querySelector(".featured");
+
+          if (data[i].new === true) {
+            newnew.textContent = "NEW!";
+          } else {
+            newnew.remove();
+          }
+          if (data[i].featured === true) {
+            featured.textContent = "FEATURED";
+          } else {
+            featured.remove();
+          }
+        }
+      }
+      addNewCards();
+    </script>
+  </body>
+</html>
